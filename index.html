@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>林煜睿 | AI Prompt Engineer & 电子信息工程</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --accent: #10b981;
+            --bg: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: rgba(226, 232, 240, 0.8);
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg: #020617;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: rgba(51, 65, 85, 0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg);
+            background-image: radial-gradient(var(--border) 1px, transparent 1px);
+            background-size: 30px 30px;
+            color: var(--text-main);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+
+        /* Glassmorphism Header */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 800; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* Hero Design */
+        .hero { padding: 160px 0 80px; text-align: center; }
+        .hero h1 { font-size: 4.5rem; font-weight: 900; letter-spacing: -3px; margin-bottom: 1.5rem; line-height: 1; }
+        .hero p { max-width: 750px; margin: 0 auto 2.5rem; font-size: 1.25rem; color: var(--text-muted); }
+        
+        .btn-group { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+        .contact-chip { 
+            padding: 0.75rem 1.5rem; border-radius: 50px; background: var(--card-bg); 
+            border: 1px solid var(--border); font-weight: 500; cursor: pointer; transition: var(--transition);
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        .contact-chip:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: var(--shadow); }
+
+        /* Bento Grid Stats */
+        .bento-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 5rem; }
+        .bento-item { 
+            background: var(--card-bg); padding: 2rem; border-radius: 24px; 
+            border: 1px solid var(--border); backdrop-filter: blur(4px); transition: var(--transition);
+        }
+        .bento-item:hover { transform: scale(1.02); background: var(--card-bg); }
+        .bento-item h2 { font-size: 2.5rem; font-weight: 800; color: var(--primary); }
+        .bento-item p { font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Main Content Tabs */
+        .main-tabs { margin-bottom: 5rem; }
+        .tab-nav { display: flex; gap: 1rem; background: var(--border); padding: 0.5rem; border-radius: 16px; margin-bottom: 2.5rem; width: fit-content; }
+        .tab-trigger { 
+            padding: 0.8rem 2rem; border-radius: 12px; border: none; background: transparent; 
+            color: var(--text-muted); font-weight: 600; cursor: pointer; transition: var(--transition);
+        }
+        .tab-trigger.active { background: var(--card-bg); color: var(--primary); box-shadow: var(--shadow); }
+
+        .tab-pane { display: none; animation: slideUp 0.5s ease forwards; }
+        .tab-pane.active { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Experience/Project Card */
+        .card { 
+            background: var(--card-bg); border-radius: 24px; border: 1px solid var(--border); 
+            padding: 2.5rem; transition: var(--transition); position: relative; overflow: hidden;
+        }
+        .card:hover { border-color: var(--primary); }
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; }
+        .card-tag { font-size: 0.75rem; padding: 4px 12px; border-radius: 50px; background: rgba(99, 102, 241, 0.1); color: var(--primary); font-weight: 700; }
+        .card ul { list-style: none; }
+        .card li { margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative; }
+        .card li::before { content: "●"; position: absolute; left: 0; color: var(--primary); font-size: 0.8rem; }
+
+        /* Photo Sections */
+        .gallery-title { margin: 3rem 0 1.5rem; font-size: 1.5rem; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+        .gallery-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+        
+        .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
+        .photo-card { 
+            aspect-ratio: 1; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); 
+            background: #e2e8f0; position: relative; group; transition: var(--transition);
+        }
+        .photo-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .photo-card:hover img { transform: scale(1.1); }
+        .photo-label { position: absolute; bottom: 0; width: 100%; padding: 10px; background: linear-gradient(transparent, rgba(0,0,0,0.7)); color: white; font-size: 0.7rem; opacity: 0; transition: 0.3s; }
+        .photo-card:hover .photo-label { opacity: 1; }
+
+        /* Skill Grid */
+        .skill-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; padding: 3rem; background: var(--card-bg); border-radius: 32px; border: 1px solid var(--border); margin-bottom: 5rem; }
+        .skill-group h4 { margin-bottom: 1.2rem; font-size: 1.1rem; color: var(--primary); }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+        .skill-tag { padding: 6px 16px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); font-size: 0.9rem; transition: var(--transition); }
+        .skill-tag:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+
+        /* Theme Toggle & Print */
+        .theme-toggle { cursor: pointer; padding: 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text-main); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .bento-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-content { padding: 0 1rem; }
+            .tab-nav { width: 100%; overflow-x: auto; }
+        }
+
+        @media print {
+            .tab-nav, .theme-toggle, .photo-grid, nav { display: none !important; }
+            .tab-pane { display: block !important; opacity: 1 !important; margin-bottom: 30px; }
+            .card { border: 1px solid #eee; break-inside: avoid; }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+    <nav>
+        <div class="container nav-content">
+            <div class="logo">LYR.AI</div>
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙</button>
+                <button class="theme-toggle" onclick="window.print()">🖨️ PDF</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hero">
+            <h1 id="name-display">林煜睿</h1>
+            <p id="summary-display">加载中...</p>
+            <div class="btn-group" id="contact-list"></div>
+        </section>
+
+        <section class="bento-grid">
+            <div class="bento-item"><h2>400%</h2><p>调研效率提升</p></div>
+            <div class="bento-item"><h2>18+</h2><p>AI 领域证书</p></div>
+            <div class="bento-item"><h2>5000+</h2><p>爆款视频流量</p></div>
+            <div class="bento-item"><h2>95%</h2><p>客户服务好评</p></div>
+        </section>
+
+        <section class="main-tabs">
+            <div class="tab-nav">
+                <button class="tab-trigger active" onclick="switchTab(event, 'exp-tab')">实战经历</button>
+                <button class="tab-trigger" onclick="switchTab(event, 'proj-tab')">项目作品</button>
+                <button class="tab-trigger" onclick="switchTab(event, 'edu-tab')">教育证书</button>
+            </div>
+
+            <div id="exp-tab" class="tab-pane active"></div>
+
+            <div id="proj-tab" class="tab-pane"></div>
+
+            <div id="edu-tab" class="tab-pane">
+                <div id="edu-info"></div>
+                
+                <div class="gallery-title">🎓 香港大学项目研修</div>
+                <div class="photo-grid" id="hku-photos"></div>
+
+                <div class="gallery-title">📜 AI 专业能力证书 (Datawhale/讯飞/阿里)</div>
+                <div class="photo-grid" id="ai-certs"></div>
+            </div>
+        </section>
+
+        <section class="skill-section" id="skill-matrix"></section>
+    </main>
+
+    <footer style="padding: 60px 0; text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+        <p>© 2026 林煜睿 · Built with AI & Passion</p>
+    </footer>
+
+    <script>
+        const resume = {
+            name: "林煜睿",
+            summary: "电子信息工程背景，深耕 AI Prompt Engineering 与智能体开发。擅长利用 LLM 辅助全链路内容生产与自动化流程。在港大 AI 研修及多项 AI 认证项目中展现出极强的技术迁移能力与业务洞察力。",
+            contact: [
+                { label: "18822912523", icon: "📞" },
+                { label: "israeliandavid531@gmail.com", icon: "📧" },
+                { label: "WeChat: 13620272718", icon: "💬" }
+            ],
+            experience: [
+                {
+                    comp: "星辰科技", role: "销售运营实习生", date: "2025.10 - 至今",
+                    tags: ["销售心理学", "团队建设"],
+                    points: ["入职即破单，累计营业额 500+ 元，验证私域转化模型。", "全周期管理客户需求，服务满意度 95% 以上。", "定向招聘 2 名核心成员，扩大小组业务覆盖。"]
+                },
+                {
+                    comp: "自媒体工作室", role: "主理人 / 内容运营", date: "2025.10 - 至今",
+                    tags: ["AIGC", "自动化调研"],
+                    points: ["部署 Open Claw 抓取 100+ 热门笔记，AI 聚类分析爆款逻辑，提效 400%。", "单条视频播放量突破 5000+，4天内跑通千级播放增长曲线。", "实现 13000+ 累计播放，700+ 互动点赞。"]
+                }
+            ],
+            projects: [
+                {
+                    title: "香港大学人工智能课程研修", date: "2026.01 - 2026.02",
+                    points: ["主导“AI + 金融”方案设计，利用 Gemini 产出 16 页全英结业报告。", "实地走访生产力局，探索 LLM 在绿色建筑中的落地合规性。"]
+                },
+                {
+                    title: "Coze 自动化 AI 资讯推送系统", date: "2025.12",
+                    points: ["构建多源抓取工作流，实现 AI 资讯的结构化自动清洗。", "推送至飞书平台，将行业追踪耗时由 120min 缩减至 10min。"]
+                }
+            ],
+            skills: {
+                "AI 应用": ["Prompt Engineering", "BROK 框架", "Gemini/Claude", "Agent 开发"],
+                "技术工具": ["Coze 自动化", "Open Claw 爬虫", "HTML/CSS/JS", "数据清洗"],
+                "软技能": ["跨团队协作", "PPT 视觉呈现", "商务洽谈", "市场调研"]
+            }
+        };
+
+        function init() {
+            document.getElementById('summary-display').innerText = resume.summary;
+            
+            // 渲染联系方式
+            document.getElementById('contact-list').innerHTML = resume.contact.map(c => 
+                `<div class="contact-chip">${c.icon} ${c.label}</div>`
+            ).join('');
+
+            // 渲染经历
+            document.getElementById('exp-tab').innerHTML = resume.experience.map(e => `
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <span class="card-tag">${e.date}</span>
+                            <h3 style="margin-top:0.5rem">${e.comp} · ${e.role}</h3>
+                        </div>
+                    </div>
+                    <ul>${e.points.map(p => `<li>${p}</li>`).join('')}</ul>
+                </div>
+            `).join('');
+
+            // 渲染项目
+            document.getElementById('proj-tab').innerHTML = resume.projects.map(p => `
+                <div class="card">
+                    <div class="card-header">
+                        <h3>${p.title}</h3>
+                        <span class="card-tag">${p.date}</span>
+                    </div>
+                    <ul>${p.points.map(pt => `<li>${pt}</li>`).join('')}</ul>
+                </div>
+            `).join('');
+
+            // 渲染技能
+            document.getElementById('skill-matrix').innerHTML = Object.entries(resume.skills).map(([cat, tags]) => `
+                <div class="skill-group">
+                    <h4>${cat}</h4>
+                    <div class="skill-tags">${tags.map(t => `<span class="skill-tag">${t}</span>`).join('')}</div>
+                </div>
+            `).join('');
+
+            // 渲染照片 (分区渲染)
+            // 1. 港大研修 (photo19-20)
+            document.getElementById('hku-photos').innerHTML = [19, 20].map(i => `
+                <div class="photo-card">
+                    <img src="photo${i}.jpg" alt="HKU Image" onerror="this.parentElement.style.display='none'">
+                    <div class="photo-label">HKU 研修现场 - ${i}</div>
+                </div>
+            `).join('');
+
+            // 2. AI 证书 (photo1-18)
+            let certs = '';
+            for(let i=1; i<=18; i++) {
+                let ext = i <= 2 ? 'jpg' : 'png';
+                certs += `
+                    <div class="photo-card">
+                        <img src="photo${i}.${ext}" alt="AI Cert" onerror="this.parentElement.style.display='none'">
+                        <div class="photo-label">AI 技能认证 - #${i}</div>
+                    </div>`;
+            }
+            document.getElementById('ai-certs').innerHTML = certs;
+
+            document.getElementById('edu-info').innerHTML = `
+                <div class="card" style="margin-bottom: 2rem;">
+                    <h3>五邑大学 | 电子信息工程</h3>
+                    <p style="color:var(--text-muted)">2025.09 - 至今 · 本科在读</p>
+                </div>
+            `;
+        }
+
+        function switchTab(evt, tabId) {
+            document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-trigger').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const isDark = body.getAttribute('data-theme') === 'dark';
+            body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            document.getElementById('themeBtn').innerText = isDark ? '🌙' : '☀️';
+        }
+
+        init();
+    </script>
+</body>
+</html>
